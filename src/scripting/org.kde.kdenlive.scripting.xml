@@ -1,0 +1,33 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<!--
+    SPDX-FileCopyrightText: 2026 Tiago D. Nina
+    SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+<node>
+  <interface name="org.kde.kdenlive.scripting">
+    <!-- M1: trigger any named UI action (acts on current selection/context). -->
+    <method name="triggerAction">
+      <arg name="name" type="s" direction="in"/>
+      <arg name="found" type="b" direction="out"/>
+    </method>
+    <method name="availableActions">
+      <arg name="names" type="as" direction="out"/>
+    </method>
+
+    <!-- M2: parametric, state-aware editing. Return values are JSON strings. -->
+    <method name="timelineState">
+      <arg name="json" type="s" direction="out"/>
+    </method>
+    <method name="insertClip">
+      <arg name="url" type="s" direction="in"/>
+      <arg name="track" type="i" direction="in"/>
+      <arg name="frame" type="i" direction="in"/>
+      <arg name="json" type="s" direction="out"/>
+    </method>
+    <method name="addTitle">
+      <arg name="text" type="s" direction="in"/>
+      <arg name="propsJson" type="s" direction="in"/>
+      <arg name="json" type="s" direction="out"/>
+    </method>
+  </interface>
+</node>

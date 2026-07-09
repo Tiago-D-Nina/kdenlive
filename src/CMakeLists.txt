@@ -97,6 +97,14 @@ ecm_qt_declare_logging_category(kdenlive_SRCS
 
 if(USE_DBUS)
     qt_add_dbus_adaptor(kdenlive_SRCS org.kdenlive.MainWindow.xml mainwindow.h MainWindow)
+    if(BUILD_SCRIPTING)
+        qt_add_dbus_adaptor(kdenlive_SRCS
+            scripting/org.kde.kdenlive.scripting.xml
+            scripting/scriptinginterface.h ScriptingInterface
+            scriptingadaptor ScriptingAdaptor)
+        list(APPEND kdenlive_SRCS scripting/scriptinginterface.cpp)
+        add_compile_definitions(BUILD_SCRIPTING)
+    endif()
 endif()
 
 ## UI's

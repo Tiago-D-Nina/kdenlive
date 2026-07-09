@@ -15,6 +15,9 @@ SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 #include "bin/projectfolder.h"
 #include "bin/projectitemmodel.h"
 #include "core.h"
+#ifdef BUILD_SCRIPTING
+#include "scripting/scriptinginterface.h"
+#endif
 #include "dialogs/clipcreationdialog.h"
 #include "dialogs/clipjobmanager.h"
 #include "dialogs/renderwidget.h"
@@ -627,6 +630,12 @@ void MainWindow::init()
 
     // Since not all widgets are added yet, don't use the Save flag now
     setupGUI(KXmlGuiWindow::ToolBar | KXmlGuiWindow::StatusBar | KXmlGuiWindow::Create);
+
+#ifdef BUILD_SCRIPTING
+    // Expose the org.kde.kdenlive.scripting D-Bus interface (automation/MCP).
+    // Parented to this window so it is cleaned up automatically.
+    new ScriptingInterface(this);
+#endif
 
     // Remove secondary cut shortcut conflicting with extract action
     QAction *officialCut = actionCollection()->action(KStandardAction::name(KStandardAction::Cut));
